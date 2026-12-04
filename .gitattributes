@@ -1,0 +1,5 @@
+# LS-DYNA cards are fixed-column: never let git change line endings or whitespace
+*.k    -text
+*.key  -text
+*.def  -text
+*.sh   text eol=lf

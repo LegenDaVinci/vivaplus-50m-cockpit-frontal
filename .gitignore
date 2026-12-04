@@ -1,0 +1,41 @@
+# LS-DYNA outputs (results are not tracked, only decks and scripts)
+d3plot*
+d3thdt*
+d3dump*
+d3full*
+runrsf*
+binout*
+d3hsp
+messag
+mes[0-9]*
+glstat
+matsum
+nodout
+secforc
+sbtout
+abstat
+deforc
+rcforc
+sleout
+elout
+status.out
+lspost.*
+dynain*
+scr*
+bg_switch
+kill_by_pid
+adptmp
+load_profile*
+tied_node_data*
+*.log
+slurm-*.out
+
+# generated files
+settled/
+__pycache__/
+*.pyc
+
+# OS / editor
+Thumbs.db
+desktop.ini
+.vscode/
