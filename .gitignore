@@ -40,3 +40,8 @@ Thumbs.db
 desktop.ini
 .vscode/
 CHANGELOG.md
+
+# generated on the PC for the DOE runs (tools/make_crash_cockpit.py, tools/make_settled.py)
+Generic_cockpit_R12_50M_crash.key
+vivaplus_50M-settled_nodes.k
+vivaplus_50M-settled_state.k
