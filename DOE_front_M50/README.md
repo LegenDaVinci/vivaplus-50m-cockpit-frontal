@@ -19,6 +19,7 @@ DOE_front_M50/
   common/                         include files; the prefix says which deck reads them
     contacts.key                  all occupant contacts: VIVA+ to interior (original)
                                   + whole occupant to steering wheel (settle + crash)
+    hbm_sections.k                HBM load cells (cross sections), settle + crash
     settle_gravity.k              gravity, ramped in 10 ms
     settle_hold.k                 hands, head rotation, pedals held
     settle_vehicle_rigid.k        seat, floor, IP beam, belt anchor rigid
