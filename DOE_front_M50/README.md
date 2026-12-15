@@ -76,10 +76,5 @@ Rules:
 
 ## Not verified yet in this repo
 
-- In the settle, the cross sections of VIVA+ file 95 cut bones that are rigid
-  there (L2, femur, tibia). Check the d3hsp of the settle trial.
-- In the crash, PTTRIGG = PTTRIG0 + TREST. In the d3hsp of the crash trial,
-  sensor 1000003 should fire at 60 ms.
-- The settled files that are in `50M-settled/` now come from an earlier settle,
-  made with the same occupant, seat and holds. Replace them after the first
-  settle in this repo.
+- In the crash, PTTRIGG = PTTRIG0 + TREST: sensor 1000003 should fire at 60 ms
+  in the full base run.

@@ -22,11 +22,12 @@ $ B2OFRC / S2OFRC also act in the settle, which runs with 0.2: a crash
 $ value other than 0.2 starts from a body settled with 0.2; the 50 ms rest
 $ absorbs the few mm of slip (if they matter, settle at 2-3 levels).
 $ Not inputs, because they act in the settle (a change needs a new settle):
-$ seat and pedal position, occupant. Not used, as this model is a pure frontal crash:
-$ crash angle PDOF_H / PDOF_V, yaw / pitch / roll, side airbags, side
-$ intrusion, door. Possible later: pulse shape EV1-EV3 (deck numbering /
-$ scaling to be checked against the paper), IP padding stiffness (needs a
-$ new parameter on curve 1000008).
+$ seat and pedal position, occupant.
+$ Not used, as this model is a pure frontal crash: crash angle PDOF_H /
+$ PDOF_V, yaw / pitch / roll, side airbags, side intrusion, door.
+$ Kept fixed: pulse shape EV1 - EV6 (describes the crash, not the restraint
+$ design; DV and DUR cover different crashes). Possible later: IP padding
+$ stiffness (needs a new parameter on curve 1000008).
 $ ===========================================================================
 *PARAMETER
 $ --- crash pulse ---
@@ -53,6 +54,9 @@ $ radius (mm), range 296 - 368 (I&L N(332, 18))
 R DABRAD        350.
 $ pressure (bar), range 1.11 - 1.51 (I&L N(1.31, 0.10))
 R DABPRES        1.4
+$ vent hole area scale (-), range 0.47 - 0.83: larger = softer bag. Range =
+$ base +- 28 % (relative +- 2 SD of the I&L venting factor N(1.27, 0.18))
+R DABVENT       0.65
 $ airbag (DAB, IC, SAB) to occupant friction (-), range 0.2 - 0.4 (I&L)
 R A2OFRC         0.2
 $ --- seat ---
