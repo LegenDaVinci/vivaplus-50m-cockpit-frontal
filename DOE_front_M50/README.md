@@ -18,7 +18,7 @@ the same curve and load IDs: never include both in one deck.
 DOE_front_M50/
   common/                         include files; the prefix says which deck reads them
     contacts.key                  all occupant contacts: VIVA+ to interior (original)
-                                  + whole occupant to steering wheel (settle + crash)
+                                  + occupant without hands to steering wheel
     hbm_sections.k                HBM load cells (cross sections), settle + crash
     settle_gravity.k              gravity, ramped in 10 ms
     settle_hold.k                 hands, head rotation, pedals held
@@ -76,5 +76,6 @@ Rules:
 
 ## Not verified yet in this repo
 
-- In the crash, PTTRIGG = PTTRIG0 + TREST: sensor 1000003 should fire at 60 ms
-  in the full base run.
+- Feet to clutch and brake (contact 150, set 128): the settled files in
+  `50M-settled/` must come from a settle run with this contact; without it the
+  left foot starts about 7 mm inside the clutch.

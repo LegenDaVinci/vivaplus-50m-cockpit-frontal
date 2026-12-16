@@ -73,9 +73,9 @@ R STWCOMP        6.5
 $ lower rim deformation force (kN), range 1.2 - 4.4 (I&L N(2.80, 0.80))
 R RIMFRC          4.
 $ wheel angle (deg), range 23 - 26 (below 23 the rim is inside the thighs;
-$ 26 puts the hands 7.9 mm from the rim)
+$ the hands have no wheel contact)
 R STWANGLE      25.0
 $ wheel longitudinal position (mm), range -40 - -30 (I&L +-30 mm around the
-$ mesh; from -20 the rim runs into the hands held in the settle)
+$ mesh; check the leg to rim gap for each wheel position)
 R STWTRANS     -40.0
 *END

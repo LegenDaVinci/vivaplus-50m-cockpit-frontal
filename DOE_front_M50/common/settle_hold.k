@@ -5,9 +5,9 @@ $ VIVA+ is passive (no muscle tone): under gravity alone the arms fall and
 $ the head nods forward. A driver holds the wheel and the head with muscles;
 $ this file does that job for the settle:
 $   hands : rigid carpal bones held in place (all 6 DOF), where they start;
-$           at STWANGLE 25 / STWTRANS -40 the hands are 8.7 / 10.2 mm (L / R)
-$           from the rim; the fingertips overlap the hub by ~1 mm (kept by
-$           IGNORE = 2 in wheel contact 121)
+$           at STWANGLE 25 / STWTRANS -40 the hands are 9.7 / 8.4 mm (L / R)
+$           from the rim; the fingertips start up to ~5 mm inside the hub
+$           shell (no effect: the hands have no contact with the wheel)
 $   head  : rigid occipital and maxilla cannot ROTATE but can move down with
 $           the body (no nodding, no neck stretch)
 $   pedals: no rotation (the feet rest on them without pressing them down)
