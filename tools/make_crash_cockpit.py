@@ -22,6 +22,8 @@ LS-DYNA computes  time = SFA * (value + OFFA).
                            front point at -1 (x DUR), before t = 0 for DUR >= TREST
   frontal intrusion 9990008: SFA = 1    -> OFFA = TREST
   lateral intrusion 9990106: SFA = 1000 -> OFFA = TREST/1000
+One more change: the seat foam hourglass card 1010600 (cushion and backrest) is
+set to type 6, QM 0.5 (original: type 1, QM 0.15). See HG_NEW below.
 Nothing else in the cockpit file is touched. The trigger times are shifted by
 parameters in Generic_cockpit_front_50M_crash.key (FTRIGG = FTRIG0 + TREST, PTTRIGG, S_TRIGG).
 """
@@ -47,6 +49,14 @@ SHIFT = {c: "&TSHD" for c in range(9990002, 9990008)}   # pulse: SFA = DUR -> TR
 SHIFT[9990008] = TREST                                     # frontal intrusion, SFA = 1
 SHIFT[9990106] = TREST / 1000.0                            # lateral intrusion, SFA = 1000
 FRONT = -1.0                      # pulse curves: extra point at -1 (x DUR)
+
+# Seat foam hourglass control. Type 1 (viscous) took about as much energy as the
+# foam itself; type 6 (stiffness form) with QM 0.5 - 1.0 is the LS-DYNA manual's
+# advice for foam (*HOURGLASS, Remark 4). Only for the crash: the seat is rigid
+# in the settle.
+HG_OLD = "   1010600         1      0.15"
+HG_NEW = "   1010600         6       0.5"
+hg_done = 0
 
 done = set()
 pending = None                    # OFFA of the curve whose first point comes next
@@ -74,8 +84,14 @@ with open(SRC, "r", errors="replace", newline="") as fi, open(DST, "w", newline=
                 pending = off
                 done.add(cid)
                 print(f"curve {cid}: OFFA = {off}")
+        if key == "*HOURGLASS_TITLE" and body.startswith(HG_OLD):
+            fo.write("$ >>> was type 1, QM 0.15" + eol)
+            line = HG_NEW + body[len(HG_OLD):] + eol
+            hg_done += 1
+            print("hourglass 1010600: type 6, QM 0.5")
         fo.write(line)
 
+assert hg_done == 1, f"seat foam hourglass card changed {hg_done} times"
 missing = set(SHIFT) - done
 assert not missing, f"curves not found: {missing}"
 print("written:", os.path.normpath(DST))
